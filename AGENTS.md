@@ -79,6 +79,22 @@ This runs the project guard and writes the checkpoint/journal handoff. Do not
 finish substantial work without either running this command or explaining why it
 could not run.
 
+## Class rule
+
+**Class rule (mandatory).** A defect is one instance of a cause; cure the
+cause. Before writing a fix, name the cause and search the code for every other
+place built the same way: other tools, prompts, channels, parameters, callers.
+Put the fix in the contract they share, one definition used by all, and cover
+the siblings in the same change. A fix that makes the reported case pass and
+leaves the siblings broken comes back from another door. The commit says it: a
+`fix` commit carries a line `Classe: <cause, the other places that share it,
+what this commit covers; or why the case is really unique>`, and the
+`commit-msg` hook stops a fix without it. Measured on a sibling project
+(2026-12-13): a request with no subject stopped with an empty reply because one
+prompt described the clarify protocol without a shape; the first fix corrected
+that prompt only, two more prompts described the same protocol in their own
+words, and the person had to ask again for one contract for every tool.
+
 ## Git Hooks
 
 Enable the packaged hooks with:
@@ -88,6 +104,8 @@ git config core.hooksPath .githooks
 ```
 
 The hooks run the project guard and file length guard before commit/push.
+`commit-msg` runs the class guard: a `fix` commit carries a `Classe:` line
+(see «Class rule» above).
 
 ## Project Memory
 

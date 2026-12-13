@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+set -eu
+
+if [ -n "${PYTHON:-}" ]; then
+  PYTHON_BIN="$PYTHON"
+elif command -v python3 >/dev/null 2>&1 && python3 -c "" >/dev/null 2>&1; then
+  PYTHON_BIN="python3"
+else
+  PYTHON_BIN="python"
+fi
+
+# Un fix nomina la classe di casi che cura, non solo il caso visto: vedi
+# scripts/check_fix_class.py e AGENTS.md, «Class rule».
+echo "[guard] fix class"
+"$PYTHON_BIN" scripts/check_fix_class.py --commit-msg "$1"
